@@ -1,42 +1,57 @@
 # AI Chatbot Platform
 
-Chat de atención en Java 21 y Spring Boot con perfiles de negocio y modelos de Google Gemini. Incluye una inmobiliaria y una cafetería ficticias para probar el selector.
+A customer support chatbot built with Java 21 and Spring Boot. It supports configurable business profiles and multiple Google Gemini models. A fictional real estate agency and café are included so you can try switching between businesses.
 
-## Ejecutar en local
+## Run locally
 
-Necesitás un JDK 21. Para enviar mensajes a Gemini, configurá la clave antes de iniciar la aplicación. Podés hacerlo de dos maneras:
+You need JDK 21. To send messages to Gemini, get an API key and configure it before starting the application.
 
-- **Variable de entorno:** definí `GEMINI_API_KEY` en el entorno desde el que ejecutás la aplicación. En Eclipse, podés agregarla en la pestaña **Environment** de la configuración de ejecución.
-- **Archivo de configuración:** editá `src/main/resources/application.properties` y cambiá el valor de `gemini.api.key` por tu clave para pruebas locales. Evitá incluir la clave en un commit.
+### Get a Gemini API key
 
-Iniciá la aplicación desde tu IDE o ejecutá el Maven Wrapper (`mvnw.cmd spring-boot:run` en Windows o `./mvnw spring-boot:run` en Linux y macOS).
+1. Open [API Keys in Google AI Studio](https://aistudio.google.com/apikey) and sign in with your Google account.
+2. If you already have a key, copy it from the list. To generate a new one, choose **Create API key**.
+3. Select a Google Cloud project. If your project is missing, import it or create a new one in AI Studio.
+4. Choose **Create key**, copy the key, and use one of the configuration options below.
 
-Abrí [http://localhost:8080](http://localhost:8080) y elegí un negocio. Podés arrancar sin clave para probar la interfaz y la selección de perfiles.
+![API Keys page in Google AI Studio showing the Create API key button](https://codelabs.developers.google.com/static/multi-tool-ai-agent-adk/img/756b6b8d31f27b86.png)
 
-## Configurar negocios
+![Google AI Studio dialog for creating an API key and selecting a project](https://codelabs.developers.google.com/static/ai-mcp-dk-csql/img/683940deabde2975.jpeg)
 
-1. Copiá **src/main/resources/businesses.yml** a **config/businesses.local.yml**, junto al pom.xml.
-2. Editá o duplicá los perfiles. Cada uno necesita un **id** único en minúsculas, **name** (nombre), **industry** (rubro), **tone** (tono), **welcome** (saludo) y **knowledge** (información para responder).
-3. Agregá a **knowledge** los horarios, servicios, preguntas frecuentes y canales de contacto que el asistente puede comunicar. Reiniciá la aplicación para aplicar los cambios.
+Screenshots from [Google Codelabs](https://codelabs.developers.google.com/multi-tool-ai-agent-adk#3) and its [Gemini setup guide](https://codelabs.developers.google.com/ai-mcp-dk-csql#3). For more details, see the [official Gemini API key documentation](https://ai.google.dev/gemini-api/docs/api-key).
 
-El archivo local reemplaza la lista de ejemplo. Dejá un solo perfil para una instalación dedicada. Si hay varios, todos aparecen en el selector y el primero es el predeterminado. Podés compartir un enlace como [http://localhost:8080/?business=cafeteria-demo](http://localhost:8080/?business=cafeteria-demo) para preseleccionar un negocio.
+### Configure the key
 
-El historial se guarda en memoria y se separa por negocio y sesión. Cambiar el negocio desde el chat inicia una conversación nueva. Los perfiles del selector son públicos para quien visite la instalación. Usá instalaciones separadas si cada cliente necesita su propia lista, credenciales o cuotas.
+- **Environment variable.** Set `GEMINI_API_KEY` in the environment where the application runs. In Eclipse, add it on the **Environment** tab of the run configuration.
+- **Configuration file.** For local testing, set `gemini.api.key` in `src/main/resources/application.properties`. Keep the key out of commits.
 
-## Modelos Gemini
+Start the application from your IDE or use the Maven Wrapper. Run `mvnw.cmd spring-boot:run` on Windows or `./mvnw spring-boot:run` on Linux and macOS.
 
-El modo **Automático** empieza por el modelo principal y prueba alternativas ante saturación, límite de cuota o fallos transitorios. También podés elegir un modelo preferido. El chat muestra qué modelo respondió.
+Open [http://localhost:8080](http://localhost:8080) and choose a business. You can start the app without a key to try the interface and switch between profiles.
 
-Podés configurar el modelo principal con `GEMINI_MODEL` o con la propiedad `gemini.api.model`. Para las alternativas, usá `GEMINI_FALLBACK_MODELS` o la propiedad `gemini.api.fallback-models` con una lista separada por comas. La disponibilidad de cada modelo depende del proyecto de Google y su cuota.
+## Configure business profiles
 
-## Pruebas
+1. At the project root, copy `src/main/resources/businesses.yml` to `config/businesses.local.yml`.
+2. Edit or duplicate the profiles. Each profile needs a unique lowercase `id`, along with its `name`, `industry`, `tone`, `welcome` message, and `knowledge` for the assistant to use.
+3. In `knowledge`, add the business hours, services, FAQs, and contact details the assistant can share. Restart the application to apply your changes.
+
+The local file replaces the sample profiles. Use one profile for a dedicated deployment. If you configure multiple profiles, they all appear in the selector, and the first is selected by default. To preselect a profile, share a link such as [http://localhost:8080/?business=cafeteria-demo](http://localhost:8080/?business=cafeteria-demo).
+
+Conversation history is stored in memory and kept separate by business and session. Switching businesses starts a new conversation. Anyone visiting the deployment can see the profiles in the selector. Use separate deployments for customers who need their own profiles, credentials, or quotas.
+
+## Gemini models
+
+Automatic mode (**Automático** in the chat) starts with the primary model and tries alternatives if it is overloaded, hits a quota limit, or encounters a temporary error. You can also select a preferred model. The chat shows which model answered.
+
+Set the primary model with `GEMINI_MODEL` or `gemini.api.model`. For alternatives, set `GEMINI_FALLBACK_MODELS` or `gemini.api.fallback-models` to a comma-separated list. Model availability depends on your Google project and its quota.
+
+## Tests
 
 ~~~powershell
 .\mvnw.cmd test
 ~~~
 
-Las pruebas de selección y respaldo usan un servidor local que simula a Gemini. No requieren una clave ni consumen cuota.
+The model selection and fallback tests use a local server that simulates Gemini. They require no API key and use no quota.
 
-## Licencia
+## License
 
-El código de la aplicación se distribuye bajo la [licencia MIT](LICENSE). Los scripts de Apache Maven Wrapper se distribuyen bajo [Apache License 2.0](third-party/maven-wrapper/LICENSE) con su [aviso de atribución](third-party/maven-wrapper/NOTICE).
+The application code is distributed under the [MIT License](LICENSE). The Apache Maven Wrapper scripts are distributed under the [Apache License 2.0](third-party/maven-wrapper/LICENSE) with their [attribution notice](third-party/maven-wrapper/NOTICE).
