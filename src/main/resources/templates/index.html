@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Chatbot Platform</title>
+
+    <link rel="stylesheet"
+          href="/css/chatbot.css">
+</head>
+<body>
+
+    <main class="landing">
+        <span class="eyebrow">AI CHATBOT PLATFORM</span>
+
+        <h1>Intelligent conversations.<br>
+            Better customer experiences.</h1>
+
+        <p>
+            A customizable AI assistant powered by
+            Java, Spring Boot and Google Gemini.
+        </p>
+
+        <button id="open-demo" class="demo-button">
+            Try AI Assistant
+        </button>
+    </main>
+
+    <button id="chat-toggle"
+            class="chat-toggle"
+            aria-label="Open chat"
+            aria-expanded="false">
+        ✦
+    </button>
+
+    <section id="chat-window"
+             class="chat-window"
+             aria-label="AI chat assistant"
+             hidden>
+
+        <header class="chat-header">
+            <div class="assistant-avatar">✦</div>
+
+            <div class="assistant-info">
+                <strong id="chat-business-name">Asistente</strong>
+                <span>Powered by Gemini</span>
+            </div>
+
+            <button id="chat-close"
+                    class="close-button"
+                    aria-label="Close chat">
+                &times;
+            </button>
+        </header>
+
+        <div class="chat-model">
+            <label for="chat-business">Negocio</label>
+            <select id="chat-business" disabled></select>
+            <small id="chat-business-status" role="status">Cargando negocios…</small>
+        </div>
+
+        <div class="chat-model">
+            <label for="chat-model">Modelo</label>
+            <select id="chat-model" aria-describedby="chat-model-hint">
+                <option value="auto">Automático</option>
+            </select>
+            <small id="chat-model-hint">Si falla el modelo preferido, se prueba otro.</small>
+        </div>
+
+        <div id="chat-messages"
+             class="chat-messages"
+             role="log"
+             aria-live="polite">
+        </div>
+
+        <form id="chat-form" class="chat-form">
+            <input
+                id="chat-input"
+                type="text"
+                maxlength="2000"
+                placeholder="Type your message..."
+                autocomplete="off"
+                disabled
+                required>
+
+            <button id="chat-send"
+                    disabled
+                    type="submit"
+                    aria-label="Send message">
+                ➤
+            </button>
+        </form>
+
+        <footer class="chat-footer">
+            AI-powered customer support
+        </footer>
+    </section>
+
+    <script src="/js/chatbot.js" defer></script>
+</body>
+</html>
