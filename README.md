@@ -4,14 +4,14 @@ Chat de atención en Java 21 y Spring Boot con perfiles de negocio y modelos de 
 
 ## Ejecutar en local
 
-Necesitás un JDK 21 y una clave de Gemini. En PowerShell, desde la carpeta que contiene el pom.xml:
+Necesitás un JDK 21. Para enviar mensajes a Gemini, configurá la clave antes de iniciar la aplicación. Podés hacerlo de dos maneras:
 
-~~~powershell
-$env:GEMINI_API_KEY = '<tu-clave>'
-.\mvnw.cmd spring-boot:run
-~~~
+- **Variable de entorno:** definí `GEMINI_API_KEY` en el entorno desde el que ejecutás la aplicación. En Eclipse, podés agregarla en la pestaña **Environment** de la configuración de ejecución.
+- **Archivo de configuración:** editá `src/main/resources/application.properties` y cambiá el valor de `gemini.api.key` por tu clave para pruebas locales. Evitá incluir la clave en un commit.
 
-Abrí [http://localhost:8080](http://localhost:8080) y elegí un negocio. También podés arrancar sin clave para probar la interfaz y la selección de perfiles. Para enviar mensajes a Gemini, configurá la variable de entorno antes de iniciar el servidor. En Eclipse podés agregarla en la pestaña **Environment** de la configuración de ejecución.
+Iniciá la aplicación desde tu IDE o ejecutá el Maven Wrapper (`mvnw.cmd spring-boot:run` en Windows o `./mvnw spring-boot:run` en Linux y macOS).
+
+Abrí [http://localhost:8080](http://localhost:8080) y elegí un negocio. Podés arrancar sin clave para probar la interfaz y la selección de perfiles.
 
 ## Configurar negocios
 
@@ -27,7 +27,7 @@ El historial se guarda en memoria y se separa por negocio y sesión. Cambiar el 
 
 El modo **Automático** empieza por el modelo principal y prueba alternativas ante saturación, límite de cuota o fallos transitorios. También podés elegir un modelo preferido. El chat muestra qué modelo respondió.
 
-Configurá **GEMINI_MODEL** para cambiar el principal o **GEMINI_FALLBACK_MODELS** con una lista de alternativas separadas por comas. La disponibilidad de cada modelo depende del proyecto de Google y su cuota.
+Podés configurar el modelo principal con `GEMINI_MODEL` o con la propiedad `gemini.api.model`. Para las alternativas, usá `GEMINI_FALLBACK_MODELS` o la propiedad `gemini.api.fallback-models` con una lista separada por comas. La disponibilidad de cada modelo depende del proyecto de Google y su cuota.
 
 ## Pruebas
 
@@ -36,10 +36,6 @@ Configurá **GEMINI_MODEL** para cambiar el principal o **GEMINI_FALLBACK_MODELS
 ~~~
 
 Las pruebas de selección y respaldo usan un servidor local que simula a Gemini. No requieren una clave ni consumen cuota.
-
-## Publicar en GitHub
-
-Guardá la clave en la variable de entorno **GEMINI_API_KEY**. El archivo de perfiles locales y los archivos **.env** están excluidos por **.gitignore**. Commiteá solo los perfiles ficticios si el repositorio es público.
 
 ## Licencia
 
