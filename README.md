@@ -40,3 +40,7 @@ Las pruebas de selección y respaldo usan un servidor local que simula a Gemini.
 ## Publicar en GitHub
 
 Guardá la clave en la variable de entorno **GEMINI_API_KEY**. El archivo de perfiles locales y los archivos **.env** están excluidos por **.gitignore**. Commiteá solo los perfiles ficticios si el repositorio es público.
+
+## Licencia
+
+El código de la aplicación se distribuye bajo la [licencia MIT](LICENSE). Los scripts de Apache Maven Wrapper se distribuyen bajo [Apache License 2.0](third-party/maven-wrapper/LICENSE) con su [aviso de atribución](third-party/maven-wrapper/NOTICE).
